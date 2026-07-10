@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兴全商业模式混合(LOF)C · 底层穿透</title>
+<script src="../vendor/echarts.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: #0B0D11;
+    color: #E0E4EA;
+    padding: 24px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* 标题区域 */
+  .header { margin-bottom: 20px; }
+  .header h1 {
+    font-size: 22px; font-weight: 600;
+    color: #F0F4F8;
+    margin-bottom: 4px;
+  }
+  .header .code { color: #7B8BA3; font-size: 14px; }
+
+  /* 结论卡片 */
+  .conclusion-card {
+    background: linear-gradient(135deg, rgba(41, 128, 185, 0.12), rgba(52, 152, 219, 0.06));
+    border: 1px solid rgba(52, 152, 219, 0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #C8D0DC;
+  }
+  .conclusion-card strong { color: #5DADE2; }
+  .conclusion-card .warn { color: #E74C3C; font-size: 13px; margin-top: 4px; }
+
+  /* 图表容器 */
+  .chart-wrapper {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .chart-wrapper #sankeyChart {
+    width: 100%;
+    height: 548px;
+  }
+
+  /* 敏感板块详情 - 可折叠面板 */
+  .details-section { margin-bottom: 20px; }
+  .details-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    color: #C8D0DC;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .details-toggle:hover { background: rgba(255,255,255,0.08); }
+  .details-toggle .arrow {
+    transition: transform 0.3s;
+    color: #7B8BA3;
+    font-size: 12px;
+  }
+  .details-toggle.active .arrow { transform: rotate(180deg); }
+  .details-content {
+    display: none;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+  }
+  .details-content.open { display: block; }
+
+  /* 敏感板块表格 */
+  .sector-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+  }
+  .sector-table th, .sector-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .sector-table th {
+    color: #7B8BA3;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  .sector-table td { font-size: 14px; }
+  .sector-table .label-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .label-core { background: rgba(231,76,60,0.2); color: #E74C3C; }
+  .label-important { background: rgba(241,196,15,0.2); color: #F1C40F; }
+  .label-sensitive { background: rgba(46,204,113,0.2); color: #2ECC71; }
+
+  .concentration, .data-notice {
+    font-size: 13px;
+    color: #7B8BA3;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+  }
+  .data-notice { border-left: 3px solid #E74C3C; }
+
+  /* 底部 */
+  .footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+    color: #5A6A7A;
+    text-align: center;
+  }
+
+  /* 加载状态 */
+  .loading {
+    display: flex; align-items: center; justify-content: center;
+    height: 200px; color: #5A6A7A; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- 标题 -->
+  <div class="header">
+    <h1>兴全商业模式混合(LOF)C · 底层穿透</h1>
+    <div class="code">代码: 023881 · 穿透查询</div>
+  </div>
+
+  <!-- 一句话结论 -->
+  <div class="conclusion-card">
+    【023881】兴全商业模式混合(LOF)C · 底层翻译<br><br>这基底层 ≈ 直接买（季报口径62.8%覆盖）（巨化股份~6.57% + 华海清科~6.15% + 德业股份~4.33%…），<br>其他一涨它最赚，科技跟着喝汤，属“均衡配置”风格。<br>⚠ 数据截至 2026年1季度股票投资明细，季报口径，覆盖率一般 ⚠
+  </div>
+
+  <!-- 桑基图 -->
+  <div class="chart-wrapper">
+    <div id="sankeyChart" class="loading">加载中...</div>
+  </div>
+
+  <!-- 敏感板块详情 -->
+  <div class="details-section">
+    <div class="details-toggle" onclick="toggleDetails(this, 'detailsContent')">
+      <span>敏感板块详情</span>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="details-content" id="detailsContent">
+      <table class="sector-table">
+        <thead>
+          <tr>
+            <th>板块</th>
+            <th>占净值</th>
+            <th>板块涨10% 约等于</th>
+            <th>等级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>其他</td><td>17.1%</td><td>≈ +1.71%</td><td><span class='label-tag label-important'>重要配料</span></td></tr>
+<tr><td>科技</td><td>16.5%</td><td>≈ +1.65%</td><td><span class='label-tag label-important'>重要配料</span></td></tr>
+<tr><td>其他</td><td>12.2%</td><td>≈ +1.22%</td><td><span class='label-tag '>不单列</span></td></tr>
+
+        </tbody>
+      </table>
+
+      <div class="concentration">前3板块33.6%，行业分布相对分散</div>
+      <div class="data-notice">持仓数据来源为最近季度报告 · 覆盖率 62.8%<br>注：数据源为季报口径，约 37% 仓位未穿透，结论仅供参考</div>
+    </div>
+  </div>
+
+  <!-- FOF 子基金+个股穿透详情（仅FOF展示） -->
+  <div class="details-section" id="fofDetailsSection" style="display:none;">
+    <div class="details-toggle" onclick="toggleDetails(this, 'fofStockContent')">
+      <span>子基金持仓穿透（{{ stock_count }}只个股）</span>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="details-content" id="fofStockContent">
+      <table class="sector-table" id="fofStockTable">
+        <thead>
+          <tr>
+            <th>个股</th>
+            <th>穿透权重</th>
+            <th>来源子基金</th>
+          </tr>
+        </thead>
+        <tbody id="fofStockBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    数据来源：基金季报 · 生成时间：2026-07-06 13:48
+  </div>
+</div>
+
+<script>
+// ECharts 桑基图
+var chartDom = document.getElementById('sankeyChart');
+var myChart = echarts.init(chartDom, 'dark');
+
+var option = {
+  tooltip: {
+    trigger: 'item',
+    triggerOn: 'mousemove',
+    formatter: function(params) {
+      if (params.dataType === 'edge') {
+        return params.data.source + ' → ' + params.data.target + '<br/>权重: ' + params.data.value + '%';
+      }
+      return params.name;
+    }
+  },
+  series: [{
+    type: 'sankey',
+    layout: 'none',
+    layoutIterations: 0,
+    nodeAlign: 'left',
+    emphasis: {
+      focus: 'adjacency'
+    },
+    nodeWidth: 20,
+    nodeGap: 12,
+    data: [{"name": "023881", "itemStyle": {"color": "#2C3E50"}}, {"name": "巨化股份", "itemStyle": {"color": "#BDC3C7"}}, {"name": "华海清科", "itemStyle": {"color": "#BDC3C7"}}, {"name": "德业股份", "itemStyle": {"color": "#BDC3C7"}}, {"name": "分众传媒", "itemStyle": {"color": "#9B59B6"}}, {"name": "北方华创", "itemStyle": {"color": "#9B59B6"}}, {"name": "泰格医药", "itemStyle": {"color": "#3498DB"}}, {"name": "晶晨股份", "itemStyle": {"color": "#9B59B6"}}, {"name": "宁德时代", "itemStyle": {"color": "#2ECC71"}}, {"name": "博源化工", "itemStyle": {"color": "#F1C40F"}}, {"name": "立讯精密", "itemStyle": {"color": "#9B59B6"}}, {"name": "未穿透17%", "itemStyle": {"color": "#BDC3C7", "opacity": 0.4}}, {"name": "其他", "itemStyle": {"color": "#BDC3C7"}}, {"name": "科技", "itemStyle": {"color": "#9B59B6"}}, {"name": "医药", "itemStyle": {"color": "#3498DB"}}, {"name": "新能源", "itemStyle": {"color": "#2ECC71"}}, {"name": "有色/资源", "itemStyle": {"color": "#F1C40F"}}],
+    links: [{"source": "023881", "target": "巨化股份", "value": 6.57}, {"source": "023881", "target": "华海清科", "value": 6.15}, {"source": "023881", "target": "德业股份", "value": 4.33}, {"source": "023881", "target": "分众传媒", "value": 4.31}, {"source": "023881", "target": "北方华创", "value": 4.26}, {"source": "023881", "target": "泰格医药", "value": 4.25}, {"source": "023881", "target": "晶晨股份", "value": 4.19}, {"source": "023881", "target": "宁德时代", "value": 4.11}, {"source": "023881", "target": "博源化工", "value": 3.86}, {"source": "023881", "target": "立讯精密", "value": 3.75}, {"source": "023881", "target": "未穿透17%", "value": 17.05, "lineStyle": {"color": "#BDC3C780", "opacity": 0.3}}, {"source": "巨化股份", "target": "其他", "value": 6.57}, {"source": "华海清科", "target": "其他", "value": 6.15}, {"source": "德业股份", "target": "其他", "value": 4.33}, {"source": "分众传媒", "target": "科技", "value": 4.31}, {"source": "北方华创", "target": "科技", "value": 4.26}, {"source": "晶晨股份", "target": "科技", "value": 4.19}, {"source": "立讯精密", "target": "科技", "value": 3.75}, {"source": "泰格医药", "target": "医药", "value": 4.25}, {"source": "宁德时代", "target": "新能源", "value": 4.11}, {"source": "博源化工", "target": "有色/资源", "value": 3.86}],
+    lineStyle: {
+      color: 'gradient',
+      curveness: 0.5
+    },
+    label: {
+      color: '#C8D0DC',
+      fontFamily: '-apple-system, "PingFang SC", sans-serif',
+      fontSize: 12
+    }
+  }]
+};
+
+myChart.setOption(option);
+window.addEventListener('resize', function() { myChart.resize(); });
+
+function toggleDetails(el, contentId) {
+  el.classList.toggle('active');
+  var content = document.getElementById(contentId || 'detailsContent');
+  if (content) content.classList.toggle('open');
+}
+
+// FOF 个股穿透详情（如果有数据）
+var STOCK_DETAILS = {{ stock_details | safe }};
+if (STOCK_DETAILS && STOCK_DETAILS.length > 0) {
+  document.getElementById('fofDetailsSection').style.display = 'block';
+  var tbody = document.getElementById('fofStockBody');
+  var html = '';
+  for (var i = 0; i < STOCK_DETAILS.length; i++) {
+    var s = STOCK_DETAILS[i];
+    var sources = '';
+    if (s.sources) {
+      sources = s.sources.map(function(sr) { return sr.via + '~' + sr.weight + '%'; }).join(', ');
+    }
+    html += '<tr><td>' + (s.name || s.code) + '</td><td>' + s.weight + '%</td><td style="font-size:12px;color:#7B8BA3;">' + sources + '</td></tr>';
+  }
+  tbody.innerHTML = html;
+}
+</script>
+</body>
+</html>

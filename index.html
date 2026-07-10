@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基金穿透查询 · 结果聚合</title>
+<script src="./vendor/echarts.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #0B0D11;
+  color: #E0E4EA;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* === 左侧边栏 === */
+.sidebar {
+  width: 320px;
+  min-width: 320px;
+  background: rgba(255,255,255,0.02);
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.sidebar-header {
+  padding: 20px 16px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #F0F4F8;
+  margin-bottom: 12px;
+}
+.sidebar-search {
+  width: 100%;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #C8D0DC;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.sidebar-search:focus { border-color: rgba(52,152,219,0.5); }
+.sidebar-search::placeholder { color: #5A6A7A; }
+
+.sidebar-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar-actions button {
+  flex: 1;
+  padding: 5px 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #7B8BA3;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sidebar-actions button:hover { background: rgba(255,255,255,0.1); color: #C8D0DC; }
+
+.sidebar-count {
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #5A6A7A;
+}
+
+/* 基金列表 */
+.fund-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.fund-list::-webkit-scrollbar { width: 4px; }
+.fund-list::-webkit-scrollbar-track { background: transparent; }
+.fund-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.fund-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  gap: 10px;
+}
+.fund-item:hover { background: rgba(255,255,255,0.04); }
+.fund-item.active {
+  background: rgba(52,152,219,0.1);
+  border-left-color: #3498DB;
+}
+.fund-item .checkbox {
+  width: 16px; height: 16px;
+  accent-color: #3498DB;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.fund-item .info { flex: 1; min-width: 0; }
+.fund-item .code { font-size: 12px; font-weight: 600; color: #F0F4F8; }
+.fund-item .name { font-size: 12px; color: #7B8BA3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fund-item .meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.fund-item .delete-btn {
+  display: none;
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  border: none;
+  background: rgba(231,76,60,0.2);
+  color: #E74C3C;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  transition: all 0.15s;
+}
+.fund-item:hover .delete-btn { display: block; }
+.fund-item .delete-btn:hover { background: rgba(231,76,60,0.4); }
+.fund-item .style-tag {
+  font-size: 10px; padding: 1px 6px; border-radius: 3px; font-weight: 500;
+}
+.style-tech { background: rgba(155,89,182,0.2); color: #9B59B6; }
+.style-value { background: rgba(231,76,60,0.2); color: #E74C3C; }
+.style-medical { background: rgba(52,152,219,0.2); color: #3498DB; }
+.style-balance { background: rgba(149,165,166,0.2); color: #95A5A6; }
+.style-cycle { background: rgba(241,196,15,0.2); color: #F1C40F; }
+.style-global { background: rgba(26,188,156,0.2); color: #1ABC9C; }
+.style-default { background: rgba(255,255,255,0.08); color: #7B8BA3; }
+
+.coverage-bar {
+  width: 40px; height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.coverage-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+.coverage-high { background: #2ECC71; }
+.coverage-mid { background: #F1C40F; }
+.coverage-low { background: #E74C3C; }
+
+/* === 右侧主区域 === */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px;
+  min-height: 0;
+}
+.main::-webkit-scrollbar { width: 6px; }
+.main::-webkit-scrollbar-track { background: transparent; }
+.main::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+/* 空状态 */
+.empty-state {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 60vh;
+  color: #5A6A7A;
+}
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.3; }
+.empty-state .text { font-size: 14px; }
+
+/* 结论卡片 */
+.conclusion-card {
+  background: linear-gradient(135deg, rgba(41,128,185,0.12), rgba(52,152,219,0.06));
+  border: 1px solid rgba(52,152,219,0.25);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #C8D0DC;
+}
+.conclusion-card strong { color: #5DADE2; }
+
+/* 图表容器 */
+.chart-section { margin-bottom: 20px; }
+.chart-section .chart-title {
+  font-size: 14px;
+  color: #7B8BA3;
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+.chart-wrapper {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px;
+}
+.chart-wrapper .sankey-chart { width: 100%; }
+
+/* 敏感板块 */
+.details-section { margin-bottom: 20px; }
+.details-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  color: #C8D0DC;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s;
+  user-select: none;
+}
+.details-toggle:hover { background: rgba(255,255,255,0.08); }
+.details-toggle .arrow { transition: transform 0.3s; color: #7B8BA3; font-size: 12px; }
+.details-toggle.active .arrow { transform: rotate(180deg); }
+.details-content { display: none; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-top: none; border-radius: 0 0 10px 10px; padding: 16px; }
+.details-content.open { display: block; }
+
+.sector-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.sector-table th, .sector-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.sector-table th { color: #7B8BA3; font-weight: 500; font-size: 12px; }
+.sector-table td { font-size: 14px; }
+.sector-table .label-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.label-core { background: rgba(231,76,60,0.2); color: #E74C3C; }
+.label-important { background: rgba(241,196,15,0.2); color: #F1C40F; }
+.label-sensitive { background: rgba(46,204,113,0.2); color: #2ECC71; }
+
+.concentration, .data-notice {
+  font-size: 13px; color: #7B8BA3; margin-top: 8px;
+  padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: 6px;
+}
+.data-notice { border-left: 3px solid #E74C3C; }
+
+/* === 对比表格 === */
+.comparison-section { margin-bottom: 24px; }
+.comparison-section h2 {
+  font-size: 16px; font-weight: 600;
+  color: #F0F4F8; margin-bottom: 12px;
+}
+.comparison-table { width: 100%; border-collapse: collapse; }
+.comparison-table th, .comparison-table td {
+  padding: 10px 14px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+}
+.comparison-table th {
+  background: rgba(255,255,255,0.04);
+  color: #7B8BA3;
+  font-weight: 500;
+  text-align: right;
+  width: 90px;
+}
+.comparison-table td { color: #C8D0DC; white-space: nowrap; }
+.comparison-table .comparison-code { font-weight: 600; color: #F0F4F8; }
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* 堆叠桑基图间距 */
+.chart-stack { margin-bottom: 24px; }
+.chart-stack:last-child { margin-bottom: 0; }
+
+/* 加载 */
+.loading-overlay {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #0B0D11;
+  z-index: 9999;
+  transition: opacity 0.3s;
+}
+.loading-overlay.hidden { opacity: 0; pointer-events: none; }
+.loading-spinner {
+  width: 32px; height: 32px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: #3498DB;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .sidebar { width: 260px; min-width: 260px; }
+  .main { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 加载遮罩 -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- 左侧边栏 -->
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h1>基金穿透查询</h1>
+    <div style="font-size:11px;color:#5A6A7A;margin-bottom:8px;">静态发布版 · 数据快照</div>
+    <!-- 查询输入框 -->
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <input type="text" class="sidebar-search" id="queryInput"
+             placeholder="输入基金代码查询..." style="flex:1; margin-bottom:0;"
+             onkeydown="if(event.key==='Enter') queryFund()">
+      <button onclick="queryFund()" style="
+        padding: 6px 14px;
+        background: #3498DB;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.2s;
+      " onmouseover="this.style.background='#2980B9'"
+         onmouseout="this.style.background='#3498DB'">查询</button>
+    </div>
+    <div id="queryStatus" style="font-size:12px; color:#E74C3C; margin-bottom:6px; min-height:18px;"></div>
+    <input type="text" class="sidebar-search" id="searchInput"
+           placeholder="搜索基金代码/名称..." oninput="onSearch(this.value)">
+  </div>
+  <div class="sidebar-actions">
+    <button onclick="selectAll()">全选</button>
+    <button onclick="deselectAll()">取消全选</button>
+  </div>
+  <div class="sidebar-count" id="fundCount"></div>
+  <div class="fund-list" id="fundList"></div>
+</div>
+
+<!-- 右侧主区域 -->
+<div class="main" id="mainContent">
+  <div class="empty-state">
+    <div class="icon">&#128202;</div>
+    <div class="text">选择一个基金查看详情，或勾选多个进行对比</div>
+  </div>
+</div>
+
+<script>
+// ===== 全局状态 =====
+var allFunds = [];
+var filteredFunds = [];
+var selectedCodes = {};
+var chartInstances = {};
+var resizeTimer = null;
+var queryInProgress = false;
+
+// ===== 初始化 =====
+document.addEventListener('DOMContentLoaded', function() {
+  fetch('./data/penetration_data.json')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      allFunds = data.funds || [];
+      filteredFunds = allFunds.slice();
+      renderSidebar();
+      // 默认选中第一个
+      if (allFunds.length > 0) {
+        selectedCodes = {};
+        selectedCodes[allFunds[0].fund_code] = true;
+        renderDetail(allFunds[0]);
+        updateSidebarSelection();
+      }
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    })
+    .catch(function(err) {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+      document.getElementById('mainContent').innerHTML =
+        '<div class="empty-state"><div class="icon">&#9888;</div>' +
+        '<div class="text">数据加载失败，请确认 data/penetration_data.json 存在</div></div>';
+    });
+});
+
+// ===== 左侧边栏 =====
+function renderSidebar() {
+  var list = document.getElementById('fundList');
+  var html = '';
+  for (var i = 0; i < filteredFunds.length; i++) {
+    var f = filteredFunds[i];
+    var checked = selectedCodes[f.fund_code] ? 'checked' : '';
+    var styleClass = getStyleClass(f.style);
+    var coverageClass = getCoverageClass(f.coverage_rate);
+    var coverageWidth = Math.min(f.coverage_rate || 0, 100);
+    html += '<div class="fund-item" data-code="' + f.fund_code + '" onclick="onItemClick(\'' + f.fund_code + '\')">' +
+      '<input type="checkbox" class="checkbox" ' + checked +
+      ' onchange="onCheckboxChange(\'' + f.fund_code + '\', this.checked)" onclick="event.stopPropagation()">' +
+      '<div class="info">' +
+      '<div class="code">' + f.fund_code + '</div>' +
+      '<div class="name">' + (f.fund_name || '') + '</div>' +
+      '<div class="meta">' +
+      '<span class="style-tag ' + styleClass + '">' + (f.style || '--') + '</span>' +
+      '<div class="coverage-bar"><div class="coverage-fill ' + coverageClass + '" style="width:' + coverageWidth + '%"></div></div>' +
+      '</div></div>' +
+      '<button class="delete-btn" title="删除此基金" onclick="event.stopPropagation();deleteFund(\'' + f.fund_code + '\')">&#10005;</button></div>';
+  }
+  list.innerHTML = html;
+  updateSidebarSelection();
+  document.getElementById('fundCount').textContent = '共 ' + filteredFunds.length + ' 只基金';
+}
+
+function getStyleClass(style) {
+  var map = {
+    '科技成长': 'style-tech', '稳健偏蓝筹': 'style-value',
+    '医药赛道': 'style-medical', '均衡配置': 'style-balance',
+    '周期轮动': 'style-cycle', '全球分散': 'style-global'
+  };
+  return map[style] || 'style-default';
+}
+
+function getCoverageClass(rate) {
+  if (rate >= 80) return 'coverage-high';
+  if (rate >= 60) return 'coverage-mid';
+  return 'coverage-low';
+}
+
+function updateSidebarSelection() {
+  var items = document.querySelectorAll('.fund-item');
+  for (var i = 0; i < items.length; i++) {
+    var code = items[i].getAttribute('data-code');
+    var isActive = Object.keys(selectedCodes).length === 1 && selectedCodes[code];
+    items[i].classList.toggle('active', isActive);
+  }
+}
+
+// ===== 交互事件 =====
+function onSearch(query) {
+  var q = query.trim().toLowerCase();
+  if (!q) {
+    filteredFunds = allFunds.slice();
+  } else {
+    filteredFunds = allFunds.filter(function(f) {
+      return f.fund_code.toLowerCase().includes(q) ||
+             (f.fund_name && f.fund_name.toLowerCase().includes(q));
+    });
+  }
+  renderSidebar();
+}
+
+function selectAll() {
+  selectedCodes = {};
+  for (var i = 0; i < filteredFunds.length; i++) {
+    selectedCodes[filteredFunds[i].fund_code] = true;
+  }
+  renderSidebar();
+  renderDetailForSelected();
+}
+
+function deselectAll() {
+  selectedCodes = {};
+  renderSidebar();
+  renderDetailForSelected();
+}
+
+// ===== 实时查询 =====
+function queryFund() function queryFund() {
+  showQueryStatus('当前为静态部署版，实时查询需在本地运行 Flask 服务', '#F1C40F');
+}
+
+function showQueryStatus(msg, color) {
+  var el = document.getElementById('queryStatus');
+  if (el) { el.textContent = msg; el.style.color = color || '#7B8BA3'; }
+}
+
+function clearQueryStatus() {
+  var el = document.getElementById('queryStatus');
+  if (el) { el.textContent = ''; }
+}
+
+// ===== 删除基金 =====
+function deleteFund(code) function deleteFund(code) {
+  showQueryStatus('静态部署版不支持删除，请在本地运行 Flask 服务管理数据', '#F1C40F');
+}
+
+function onCheckboxChange(code, checked) {
+  if (checked) {
+    selectedCodes[code] = true;
+  } else {
+    delete selectedCodes[code];
+  }
+  renderSidebar();
+  renderDetailForSelected();
+}
+
+function onItemClick(code) {
+  // 点击列表项：单选模式（清空其他选择，只选中当前）
+  selectedCodes = {};
+  selectedCodes[code] = true;
+  renderSidebar();
+  renderDetailForSelected();
+}
+
+// ===== 右侧渲染 =====
+function renderDetailForSelected() {
+  var codes = Object.keys(selectedCodes);
+  if (codes.length === 0) {
+    showEmptyState();
+    return;
+  }
+
+  // 从筛选结果中匹配基金
+  var selected = [];
+  for (var i = 0; i < codes.length; i++) {
+    for (var j = 0; j < allFunds.length; j++) {
+      if (allFunds[j].fund_code === codes[i]) {
+        selected.push(allFunds[j]);
+        break;
+      }
+    }
+  }
+
+  if (selected.length === 0) {
+    showEmptyState();
+    return;
+  }
+
+  if (selected.length === 1) {
+    renderSingleDetail(selected[0]);
+  } else {
+    renderComparisonView(selected, codes);
+  }
+}
+
+function showEmptyState() {
+  disposeAllCharts();
+  document.getElementById('mainContent').innerHTML =
+    '<div class="empty-state"><div class="icon">&#128202;</div>' +
+    '<div class="text">请选择要查看的基金</div></div>';
+}
+
+// ===== 单选详情 =====
+function renderSingleDetail(fund) {
+  disposeAllCharts();
+  var conclusionHtml = fund.conclusion.replace(/\n/g, '<br>');
+
+  // 敏感板块表格行
+  var sectorRows = buildSectorRows(fund.sector_details);
+  var sectorHtml = buildSectorPanel(fund, sectorRows);
+
+  var html =
+    '<div class="conclusion-card">' + conclusionHtml + '</div>' +
+    '<div class="chart-section">' +
+    '  <div class="chart-wrapper">' +
+    '    <div id="sankey-single" class="sankey-chart" style="height:' + (fund.chart_height || 400) + 'px"></div>' +
+    '  </div>' +
+    '</div>' +
+    sectorHtml;
+
+  document.getElementById('mainContent').innerHTML = html;
+  initECharts('sankey-single', fund.sankey_nodes, fund.sankey_links);
+
+  // 绑定敏感板块折叠事件
+  var toggle = document.querySelector('.details-toggle');
+  if (toggle) toggle.onclick = function() { toggleDetails(this); };
+}
+
+function buildSectorRows(sectorDetails) {
+  if (!sectorDetails || sectorDetails.length === 0) return '';
+  var html = '';
+  for (var i = 0; i < sectorDetails.length; i++) {
+    var s = sectorDetails[i];
+    var labelClass = '';
+    if (s.label === '核心引擎') labelClass = 'label-core';
+    else if (s.label === '重要配料') labelClass = 'label-important';
+    else if (s.label === '敏感') labelClass = 'label-sensitive';
+    html += '<tr><td>' + s.name + '</td><td>' + s.weight_pct + '%</td>' +
+      '<td>≈ +' + s.impact_10pct + '%</td>' +
+      '<td><span class="label-tag ' + labelClass + '">' + s.label + '</span></td></tr>';
+  }
+  return html;
+}
+
+function buildSectorPanel(fund, sectorRows) {
+  return '<div class="details-section">' +
+    '<div class="details-toggle"><span>敏感板块详情</span><span class="arrow">&#9660;</span></div>' +
+    '<div class="details-content" id="detailsContent">' +
+    '<table class="sector-table"><thead><tr><th>板块</th><th>占净值</th><th>板块涨10% 约等于</th><th>等级</th></tr></thead>' +
+    '<tbody>' + sectorRows + '</tbody></table>' +
+    '<div class="concentration">' + (fund.concentration_text || '') + '</div>' +
+    '<div class="data-notice">' + (fund.data_notice || '') + '</div>' +
+    '</div></div>';
+}
+
+function toggleDetails(el) {
+  el.classList.toggle('active');
+  var content = el.nextElementSibling;
+  if (content) content.classList.toggle('open');
+}
+
+// ===== 多选对比 =====
+function renderComparisonView(selectedFunds, codes) {
+  disposeAllCharts();
+
+  // 对比表格
+  var tableHtml = '<div class="comparison-section"><h2>基金对比</h2>' +
+    '<table class="comparison-table"><tbody>';
+
+  var rows = [
+    { label: '代码', key: 'fund_code', fn: function(v,f){return '<span class="comparison-code">'+v+'</span>';} },
+    { label: '名称', key: 'fund_name' },
+    { label: '风格', key: 'style', fn: function(v){
+      var cls = getStyleClass(v);
+      return '<span class="style-tag '+cls+'">'+(v||'--')+'</span>';
+    }},
+    { label: '覆盖率', key: 'coverage_rate', fn: function(v){ return (v||0)+'%'; }},
+    { label: '数据日期', key: 'data_date' },
+    { label: '生成时间', key: 'generate_time' },
+  ];
+
+  for (var ri = 0; ri < rows.length; ri++) {
+    var r = rows[ri];
+    tableHtml += '<tr><th>' + r.label + '</th>';
+    for (var fi = 0; fi < selectedFunds.length; fi++) {
+      var val = selectedFunds[fi][r.key];
+      if (val === undefined || val === null) val = '--';
+      var display = r.fn ? r.fn(val, selectedFunds[fi]) : val;
+      tableHtml += '<td>' + display + '</td>';
+    }
+    tableHtml += '</tr>';
+  }
+
+  // 前3板块行
+  tableHtml += '<tr><th>前3板块</th>';
+  for (var fi = 0; fi < selectedFunds.length; fi++) {
+    var fund = selectedFunds[fi];
+    var top3 = fund.top3_sectors || (fund.sector_details ? fund.sector_details.slice(0,3) : []);
+    var parts = [];
+    for (var ti = 0; ti < top3.length; ti++) {
+      var s = top3[ti];
+      parts.push(s.name + ' ' + s.weight_pct + '%');
+    }
+    tableHtml += '<td>' + parts.join('<br>') + '</td>';
+  }
+  tableHtml += '</tr>';
+
+  // 敏感板块行
+  tableHtml += '<tr><th>敏感板块</th>';
+  for (var fi = 0; fi < selectedFunds.length; fi++) {
+    var fund = selectedFunds[fi];
+    var sensitive = (fund.sector_details || []).filter(function(s){
+      return s.label === '核心引擎' || s.label === '重要配料';
+    });
+    var parts = [];
+    for (var si = 0; si < sensitive.length; si++) {
+      var s = sensitive[si];
+      var cls = s.label === '核心引擎' ? 'label-core' : 'label-important';
+      parts.push('<span class="label-tag '+cls+'">' + s.name + '</span>');
+    }
+    tableHtml += '<td>' + (parts.join(' ') || '无') + '</td>';
+  }
+  tableHtml += '</tr>';
+
+  tableHtml += '</tbody></table></div>';
+
+  // 桑基图堆叠
+  var chartHtml = '';
+  for (var fi = 0; fi < selectedFunds.length; fi++) {
+    var fund = selectedFunds[fi];
+    var chartId = 'sankey-' + fund.fund_code;
+    chartHtml += '<div class="chart-section chart-stack">' +
+      '<div class="chart-title">' + fund.fund_code + ' ' + (fund.fund_name || '') + '</div>' +
+      '<div class="chart-wrapper">' +
+      '<div id="' + chartId + '" class="sankey-chart" style="height:' + (fund.chart_height || 400) + 'px"></div>' +
+      '</div></div>';
+  }
+
+  document.getElementById('mainContent').innerHTML = tableHtml + chartHtml;
+
+  // 逐一初始化桑基图
+  for (var fi = 0; fi < selectedFunds.length; fi++) {
+    var fund = selectedFunds[fi];
+    var chartId = 'sankey-' + fund.fund_code;
+    initECharts(chartId, fund.sankey_nodes, fund.sankey_links);
+  }
+}
+
+// ===== ECharts 管理 =====
+function initECharts(domId, nodes, links) {
+  var dom = document.getElementById(domId);
+  if (!dom) return;
+  var chart = echarts.init(dom, 'dark');
+  chartInstances[domId] = chart;
+
+  var option = {
+    tooltip: {
+      trigger: 'item', triggerOn: 'mousemove',
+      formatter: function(params) {
+        if (params.dataType === 'edge') {
+          return params.data.source + ' → ' + params.data.target + '<br/>权重: ' + params.data.value + '%';
+        }
+        return params.name;
+      }
+    },
+    series: [{
+      type: 'sankey',
+      layout: 'none', layoutIterations: 0,
+      nodeAlign: 'left',
+      emphasis: { focus: 'adjacency' },
+      nodeWidth: 20, nodeGap: 12,
+      data: nodes || [],
+      links: links || [],
+      lineStyle: { color: 'gradient', curveness: 0.5 },
+      label: {
+        color: '#C8D0DC',
+        fontFamily: '-apple-system, "PingFang SC", sans-serif',
+        fontSize: 12
+      }
+    }]
+  };
+
+  chart.setOption(option);
+}
+
+function disposeAllCharts() {
+  for (var key in chartInstances) {
+    if (chartInstances.hasOwnProperty(key)) {
+      chartInstances[key].dispose();
+    }
+  }
+  chartInstances = {};
+}
+
+// resize 防抖
+window.addEventListener('resize', function() {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function() {
+    for (var key in chartInstances) {
+      if (chartInstances.hasOwnProperty(key)) {
+        chartInstances[key].resize();
+      }
+    }
+  }, 200);
+});
+</script>
+</body>
+</html>

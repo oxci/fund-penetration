@@ -1,0 +1,2329 @@
+{
+  "funds": [
+    {
+      "fund_code": "000751",
+      "fund_name": "嘉实新兴产业股票",
+      "generate_time": "2026-07-04 14:57",
+      "conclusion": "【000751】嘉实新兴产业股票 · 底层翻译\n\n这基底层 ≈ 直接买（季报口径62.6%覆盖）（杰瑞股份~8.3% + 立讯精密~5.99% + 宁德时代~5.82%…），\n其他一涨它最赚，科技跟着喝汤，属“均衡配置”风格。\n⚠ 数据截至 2026年1季度股票投资明细，季报口径，覆盖率一般 ⚠",
+      "coverage_rate": 62.6,
+      "style": "均衡配置",
+      "data_date": "2026年1季度股票投资明细",
+      "sankey_nodes": [
+        {
+          "name": "000751",
+          "itemStyle": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "name": "杰瑞股份",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "立讯精密",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "宁德时代",
+          "itemStyle": {
+            "color": "#2ECC71"
+          }
+        },
+        {
+          "name": "ST人福",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "惠泰医疗",
+          "itemStyle": {
+            "color": "#3498DB"
+          }
+        },
+        {
+          "name": "国瓷材料",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "中微公司",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "华测检测",
+          "itemStyle": {
+            "color": "#95A5A6"
+          }
+        },
+        {
+          "name": "徐工机械",
+          "itemStyle": {
+            "color": "#95A5A6"
+          }
+        },
+        {
+          "name": "京东方A",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "未穿透18%",
+          "itemStyle": {
+            "color": "#BDC3C7",
+            "opacity": 0.4
+          }
+        },
+        {
+          "name": "其他",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "新能源",
+          "itemStyle": {
+            "color": "#2ECC71"
+          }
+        },
+        {
+          "name": "医药",
+          "itemStyle": {
+            "color": "#3498DB"
+          }
+        },
+        {
+          "name": "工业",
+          "itemStyle": {
+            "color": "#95A5A6"
+          }
+        }
+      ],
+      "sankey_links": [
+        {
+          "source": "000751",
+          "target": "杰瑞股份",
+          "value": 8.3
+        },
+        {
+          "source": "000751",
+          "target": "立讯精密",
+          "value": 5.99
+        },
+        {
+          "source": "000751",
+          "target": "宁德时代",
+          "value": 5.82
+        },
+        {
+          "source": "000751",
+          "target": "ST人福",
+          "value": 5.47
+        },
+        {
+          "source": "000751",
+          "target": "惠泰医疗",
+          "value": 5.36
+        },
+        {
+          "source": "000751",
+          "target": "国瓷材料",
+          "value": 4.72
+        },
+        {
+          "source": "000751",
+          "target": "中微公司",
+          "value": 4.55
+        },
+        {
+          "source": "000751",
+          "target": "华测检测",
+          "value": 4.12
+        },
+        {
+          "source": "000751",
+          "target": "徐工机械",
+          "value": 2.68
+        },
+        {
+          "source": "000751",
+          "target": "京东方A",
+          "value": 2.37
+        },
+        {
+          "source": "000751",
+          "target": "未穿透18%",
+          "value": 18.49,
+          "lineStyle": {
+            "color": "#BDC3C780",
+            "opacity": 0.3
+          }
+        },
+        {
+          "source": "杰瑞股份",
+          "target": "其他",
+          "value": 8.3
+        },
+        {
+          "source": "ST人福",
+          "target": "其他",
+          "value": 5.47
+        },
+        {
+          "source": "国瓷材料",
+          "target": "其他",
+          "value": 4.72
+        },
+        {
+          "source": "立讯精密",
+          "target": "科技",
+          "value": 5.99
+        },
+        {
+          "source": "中微公司",
+          "target": "科技",
+          "value": 4.55
+        },
+        {
+          "source": "京东方A",
+          "target": "科技",
+          "value": 2.37
+        },
+        {
+          "source": "宁德时代",
+          "target": "新能源",
+          "value": 5.82
+        },
+        {
+          "source": "惠泰医疗",
+          "target": "医药",
+          "value": 5.36
+        },
+        {
+          "source": "华测检测",
+          "target": "工业",
+          "value": 4.12
+        },
+        {
+          "source": "徐工机械",
+          "target": "工业",
+          "value": 2.68
+        }
+      ],
+      "sector_details": [
+        {
+          "name": "其他",
+          "weight_pct": 18.5,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.85
+        },
+        {
+          "name": "科技",
+          "weight_pct": 12.9,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.29
+        },
+        {
+          "name": "工业",
+          "weight_pct": 6.8,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.68
+        },
+        {
+          "name": "新能源",
+          "weight_pct": 5.8,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.58
+        },
+        {
+          "name": "医药",
+          "weight_pct": 5.4,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.54
+        }
+      ],
+      "top3_sectors": [
+        {
+          "name": "其他",
+          "weight_pct": 18.5,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.85
+        },
+        {
+          "name": "科技",
+          "weight_pct": 12.9,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.29
+        },
+        {
+          "name": "工业",
+          "weight_pct": 6.8,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.68
+        }
+      ],
+      "concentration_text": "前3板块38.2%，行业分布相对分散",
+      "data_notice": "持仓数据来源为最近季度报告 · 覆盖率 62.6%\n注：数据源为季报口径，约 37% 仓位未穿透，结论仅供参考",
+      "chart_height": 548
+    },
+    {
+      "fund_code": "003646",
+      "fund_name": "创金合信中证1000指数增强A",
+      "generate_time": "2026-07-06 13:50",
+      "conclusion": "【003646】创金合信中证1000指数增强A · 底层翻译\n\n这基底层 ≈ 直接买（季报口径53.1%覆盖）（精达股份~1.32% + 安泰科技~1.28% + 淳中科技~1.24%…），\n科技对它影响最大，属“均衡配置”风格。\n⚠ 数据截至 2026年1季度股票投资明细，季报口径，覆盖率较低 ⚠⚠",
+      "coverage_rate": 53.1,
+      "style": "均衡配置",
+      "data_date": "2026年1季度股票投资明细",
+      "sankey_nodes": [
+        {
+          "name": "003646",
+          "itemStyle": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "name": "精达股份",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "安泰科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "淳中科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "湘电股份",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "国芯科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "四维图新",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "新雷能",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "旭光电子",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "科力远",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "掌阅科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "大族激光",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "紫金矿业",
+          "itemStyle": {
+            "color": "#F1C40F"
+          }
+        },
+        {
+          "name": "世运电路",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "东阳光",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "中际旭创",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "未穿透8%",
+          "itemStyle": {
+            "color": "#BDC3C7",
+            "opacity": 0.4
+          }
+        },
+        {
+          "name": "其他",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "有色/资源",
+          "itemStyle": {
+            "color": "#F1C40F"
+          }
+        }
+      ],
+      "sankey_links": [
+        {
+          "source": "003646",
+          "target": "精达股份",
+          "value": 1.32
+        },
+        {
+          "source": "003646",
+          "target": "安泰科技",
+          "value": 1.28
+        },
+        {
+          "source": "003646",
+          "target": "淳中科技",
+          "value": 1.24
+        },
+        {
+          "source": "003646",
+          "target": "湘电股份",
+          "value": 1.24
+        },
+        {
+          "source": "003646",
+          "target": "国芯科技",
+          "value": 1.22
+        },
+        {
+          "source": "003646",
+          "target": "四维图新",
+          "value": 1.21
+        },
+        {
+          "source": "003646",
+          "target": "新雷能",
+          "value": 1.19
+        },
+        {
+          "source": "003646",
+          "target": "旭光电子",
+          "value": 1.18
+        },
+        {
+          "source": "003646",
+          "target": "科力远",
+          "value": 1.17
+        },
+        {
+          "source": "003646",
+          "target": "掌阅科技",
+          "value": 1.17
+        },
+        {
+          "source": "003646",
+          "target": "大族激光",
+          "value": 1.01
+        },
+        {
+          "source": "003646",
+          "target": "紫金矿业",
+          "value": 0.97
+        },
+        {
+          "source": "003646",
+          "target": "世运电路",
+          "value": 0.9
+        },
+        {
+          "source": "003646",
+          "target": "东阳光",
+          "value": 0.77
+        },
+        {
+          "source": "003646",
+          "target": "中际旭创",
+          "value": 0.76
+        },
+        {
+          "source": "003646",
+          "target": "未穿透8%",
+          "value": 7.8,
+          "lineStyle": {
+            "color": "#BDC3C780",
+            "opacity": 0.3
+          }
+        },
+        {
+          "source": "精达股份",
+          "target": "其他",
+          "value": 1.32
+        },
+        {
+          "source": "湘电股份",
+          "target": "其他",
+          "value": 1.24
+        },
+        {
+          "source": "四维图新",
+          "target": "其他",
+          "value": 1.21
+        },
+        {
+          "source": "新雷能",
+          "target": "其他",
+          "value": 1.19
+        },
+        {
+          "source": "科力远",
+          "target": "其他",
+          "value": 1.17
+        },
+        {
+          "source": "世运电路",
+          "target": "其他",
+          "value": 0.9
+        },
+        {
+          "source": "东阳光",
+          "target": "其他",
+          "value": 0.77
+        },
+        {
+          "source": "安泰科技",
+          "target": "科技",
+          "value": 1.28
+        },
+        {
+          "source": "淳中科技",
+          "target": "科技",
+          "value": 1.24
+        },
+        {
+          "source": "国芯科技",
+          "target": "科技",
+          "value": 1.22
+        },
+        {
+          "source": "旭光电子",
+          "target": "科技",
+          "value": 1.18
+        },
+        {
+          "source": "掌阅科技",
+          "target": "科技",
+          "value": 1.17
+        },
+        {
+          "source": "大族激光",
+          "target": "科技",
+          "value": 1.01
+        },
+        {
+          "source": "中际旭创",
+          "target": "科技",
+          "value": 0.76
+        },
+        {
+          "source": "紫金矿业",
+          "target": "有色/资源",
+          "value": 0.97
+        }
+      ],
+      "sector_details": [
+        {
+          "name": "科技",
+          "weight_pct": 7.9,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.79
+        },
+        {
+          "name": "其他",
+          "weight_pct": 7.8,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.78
+        },
+        {
+          "name": "其他",
+          "weight_pct": 1.0,
+          "label": "不单列",
+          "desc": "归入其他",
+          "impact_10pct": 0.1
+        }
+      ],
+      "top3_sectors": [
+        {
+          "name": "科技",
+          "weight_pct": 7.9,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.79
+        },
+        {
+          "name": "其他",
+          "weight_pct": 7.8,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.78
+        },
+        {
+          "name": "其他",
+          "weight_pct": 1.0,
+          "label": "不单列",
+          "desc": "归入其他",
+          "impact_10pct": 0.1
+        }
+      ],
+      "concentration_text": "前3板块15.7%，行业分布相对分散",
+      "data_notice": "持仓数据来源为最近季度报告 · 覆盖率 53.1%\n注：数据源为季报口径，约 47% 仓位未穿透，结论仅供参考",
+      "chart_height": 632
+    },
+    {
+      "fund_code": "007060",
+      "fund_name": "汇添富养老2050混合(FOF)A",
+      "generate_time": "2026-07-04 16:31",
+      "conclusion": "【007060】汇添富养老2050混合(FOF)A · 底层翻译\n\n这基打包10只子基金（Top3：汇添富外延增长主题股票A~5.0% + 汇添富科技创新混合C~4.83% + 融通产业趋势臻选股票A~4.52%…），穿透到底层个股后，行业分布较分散，没有明显板块集中度。\n子基金持仓披露19%，通过10只子基金的前十大持仓，实际穿透到个股权重18.7%（含连乘调整）。\n底层风格偏向“均衡配置”。\n⚠ 数据来源为最近期报，结论仅供参考。",
+      "coverage_rate": 18.745747,
+      "style": "均衡配置",
+      "data_date": "",
+      "sankey_nodes": [
+        {
+          "name": "007060",
+          "itemStyle": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "name": "000925",
+          "itemStyle": {
+            "color": "#3498DB"
+          }
+        },
+        {
+          "name": "007356",
+          "itemStyle": {
+            "color": "#E74C3C"
+          }
+        },
+        {
+          "name": "009891",
+          "itemStyle": {
+            "color": "#2ECC71"
+          }
+        },
+        {
+          "name": "017459",
+          "itemStyle": {
+            "color": "#F39C12"
+          }
+        },
+        {
+          "name": "013147",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "159652",
+          "itemStyle": {
+            "color": "#1ABC9C"
+          }
+        },
+        {
+          "name": "159201",
+          "itemStyle": {
+            "color": "#E67E22"
+          }
+        },
+        {
+          "name": "517520",
+          "itemStyle": {
+            "color": "#2980B9"
+          }
+        },
+        {
+          "name": "010385",
+          "itemStyle": {
+            "color": "#C0392B"
+          }
+        },
+        {
+          "name": "006080",
+          "itemStyle": {
+            "color": "#27AE60"
+          }
+        },
+        {
+          "name": "有色/资源",
+          "itemStyle": {
+            "color": "#F1C40F"
+          }
+        },
+        {
+          "name": "其他",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "新能源",
+          "itemStyle": {
+            "color": "#2ECC71"
+          }
+        },
+        {
+          "name": "白酒/消费",
+          "itemStyle": {
+            "color": "#E74C3C"
+          }
+        },
+        {
+          "name": "科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "未穿透62%",
+          "itemStyle": {
+            "color": "#BDC3C7",
+            "opacity": 0.4
+          }
+        }
+      ],
+      "sankey_links": [
+        {
+          "source": "007060",
+          "target": "000925",
+          "value": 5.0
+        },
+        {
+          "source": "007060",
+          "target": "007356",
+          "value": 4.83
+        },
+        {
+          "source": "007060",
+          "target": "009891",
+          "value": 4.52
+        },
+        {
+          "source": "007060",
+          "target": "017459",
+          "value": 3.91
+        },
+        {
+          "source": "007060",
+          "target": "013147",
+          "value": 3.64
+        },
+        {
+          "source": "007060",
+          "target": "159652",
+          "value": 3.49
+        },
+        {
+          "source": "007060",
+          "target": "159201",
+          "value": 3.38
+        },
+        {
+          "source": "007060",
+          "target": "517520",
+          "value": 3.36
+        },
+        {
+          "source": "007060",
+          "target": "010385",
+          "value": 3.18
+        },
+        {
+          "source": "007060",
+          "target": "006080",
+          "value": 3.07
+        },
+        {
+          "source": "000925",
+          "target": "有色/资源",
+          "value": 0.66
+        },
+        {
+          "source": "000925",
+          "target": "其他",
+          "value": 0.52
+        },
+        {
+          "source": "000925",
+          "target": "新能源",
+          "value": 0.46
+        },
+        {
+          "source": "159652",
+          "target": "有色/资源",
+          "value": 1.3
+        },
+        {
+          "source": "159652",
+          "target": "其他",
+          "value": 0.47
+        },
+        {
+          "source": "517520",
+          "target": "有色/资源",
+          "value": 2.52
+        },
+        {
+          "source": "013147",
+          "target": "其他",
+          "value": 1.06
+        },
+        {
+          "source": "013147",
+          "target": "新能源",
+          "value": 0.78
+        },
+        {
+          "source": "159201",
+          "target": "其他",
+          "value": 1.13
+        },
+        {
+          "source": "159201",
+          "target": "白酒/消费",
+          "value": 0.81
+        },
+        {
+          "source": "159201",
+          "target": "有色/资源",
+          "value": 0.33
+        },
+        {
+          "source": "007356",
+          "target": "科技",
+          "value": 1.19
+        },
+        {
+          "source": "007356",
+          "target": "其他",
+          "value": 0.52
+        },
+        {
+          "source": "009891",
+          "target": "其他",
+          "value": 1.73
+        },
+        {
+          "source": "009891",
+          "target": "科技",
+          "value": 1.57
+        },
+        {
+          "source": "006080",
+          "target": "其他",
+          "value": 0.73
+        },
+        {
+          "source": "006080",
+          "target": "科技",
+          "value": 0.67
+        },
+        {
+          "source": "010385",
+          "target": "其他",
+          "value": 0.97
+        },
+        {
+          "source": "010385",
+          "target": "有色/资源",
+          "value": 0.37
+        },
+        {
+          "source": "007060",
+          "target": "未穿透62%",
+          "value": 61.6,
+          "lineStyle": {
+            "color": "#BDC3C780",
+            "opacity": 0.3
+          }
+        }
+      ],
+      "sector_details": [
+        {
+          "name": "其他",
+          "weight_pct": 13.5,
+          "label": "不单列",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 1.35
+        },
+        {
+          "name": "有色/资源",
+          "weight_pct": 5.2,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.52
+        }
+      ],
+      "top3_sectors": [
+        {
+          "name": "其他",
+          "weight_pct": 13.5,
+          "label": "不单列",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 1.35
+        },
+        {
+          "name": "有色/资源",
+          "weight_pct": 5.2,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.52
+        }
+      ],
+      "concentration_text": "前3板块5.2%，行业分布相对分散",
+      "data_notice": "FOF子基金数据来源为最新季度报告 · 子基金披露权重 38.4%\n递归穿透后个股权重覆盖 18.7%\n注：子基金仅披露前十大持仓，个股穿透结果仅供参考",
+      "chart_height": 548,
+      "stock_details": [
+        {
+          "code": "601899",
+          "name": "紫金矿业",
+          "weight": 1.32,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.49
+            },
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.49
+            },
+            {
+              "via": "黄金股ETF永赢",
+              "weight": 0.33
+            }
+          ]
+        },
+        {
+          "code": "300502",
+          "name": "新易盛",
+          "weight": 0.93,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.22
+            },
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.42
+            },
+            {
+              "via": "海富通电子信息传媒产业股票C",
+              "weight": 0.29
+            }
+          ]
+        },
+        {
+          "code": "300308",
+          "name": "中际旭创",
+          "weight": 0.91,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.18
+            },
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.45
+            },
+            {
+              "via": "海富通电子信息传媒产业股票C",
+              "weight": 0.29
+            }
+          ]
+        },
+        {
+          "code": "300750",
+          "name": "宁德时代",
+          "weight": 0.83,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.46
+            },
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.36
+            }
+          ]
+        },
+        {
+          "code": "002384",
+          "name": "东山精密",
+          "weight": 0.56,
+          "sources": [
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.45
+            },
+            {
+              "via": "海富通电子信息传媒产业股票C",
+              "weight": 0.11
+            }
+          ]
+        },
+        {
+          "code": "688498",
+          "name": "源杰科技",
+          "weight": 0.56,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.17
+            },
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.29
+            },
+            {
+              "via": "海富通电子信息传媒产业股票C",
+              "weight": 0.1
+            }
+          ]
+        },
+        {
+          "code": "000651",
+          "name": "格力电器",
+          "weight": 0.48,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.15
+            },
+            {
+              "via": "自由现金流ETF华夏",
+              "weight": 0.32
+            }
+          ]
+        },
+        {
+          "code": "600489",
+          "name": "中金黄金",
+          "weight": 0.44,
+          "sources": [
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.12
+            },
+            {
+              "via": "黄金股ETF永赢",
+              "weight": 0.32
+            }
+          ]
+        },
+        {
+          "code": "600938",
+          "name": "中国海油",
+          "weight": 0.43,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.1
+            },
+            {
+              "via": "自由现金流ETF华夏",
+              "weight": 0.33
+            }
+          ]
+        },
+        {
+          "code": "06869",
+          "name": "长飞光纤光缆",
+          "weight": 0.42,
+          "sources": [
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.42
+            }
+          ]
+        },
+        {
+          "code": "600547",
+          "name": "山东黄金",
+          "weight": 0.41,
+          "sources": [
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.11
+            },
+            {
+              "via": "黄金股ETF永赢",
+              "weight": 0.3
+            }
+          ]
+        },
+        {
+          "code": "600988",
+          "name": "赤峰黄金",
+          "weight": 0.4,
+          "sources": [
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.11
+            },
+            {
+              "via": "黄金股ETF永赢",
+              "weight": 0.29
+            }
+          ]
+        },
+        {
+          "code": "002028",
+          "name": "思源电气",
+          "weight": 0.37,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.37
+            }
+          ]
+        },
+        {
+          "code": "600875",
+          "name": "东方电气",
+          "weight": 0.34,
+          "sources": [
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.21
+            },
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.13
+            }
+          ]
+        },
+        {
+          "code": "603993",
+          "name": "洛阳钼业",
+          "weight": 0.34,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.11
+            },
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.23
+            }
+          ]
+        },
+        {
+          "code": "600104",
+          "name": "上汽集团",
+          "weight": 0.33,
+          "sources": [
+            {
+              "via": "自由现金流ETF华夏",
+              "weight": 0.33
+            }
+          ]
+        },
+        {
+          "code": "00700",
+          "name": "腾讯控股",
+          "weight": 0.32,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.1
+            },
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.22
+            }
+          ]
+        },
+        {
+          "code": "688777",
+          "name": "中控技术",
+          "weight": 0.29,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.29
+            }
+          ]
+        },
+        {
+          "code": "01816",
+          "name": "中广核电力",
+          "weight": 0.28,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.28
+            }
+          ]
+        },
+        {
+          "code": "601600",
+          "name": "中国铝业",
+          "weight": 0.24,
+          "sources": [
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.14
+            },
+            {
+              "via": "自由现金流ETF华夏",
+              "weight": 0.1
+            }
+          ]
+        },
+        {
+          "code": "000338",
+          "name": "潍柴动力",
+          "weight": 0.24,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.14
+            },
+            {
+              "via": "自由现金流ETF华夏",
+              "weight": 0.1
+            }
+          ]
+        },
+        {
+          "code": "002008",
+          "name": "大族激光",
+          "weight": 0.24,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.24
+            }
+          ]
+        },
+        {
+          "code": "600105",
+          "name": "永鼎股份",
+          "weight": 0.23,
+          "sources": [
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.23
+            }
+          ]
+        },
+        {
+          "code": "002080",
+          "name": "中材科技",
+          "weight": 0.23,
+          "sources": [
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.23
+            }
+          ]
+        },
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "weight": 0.2,
+          "sources": [
+            {
+              "via": "黄金股ETF永赢",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "code": "600036",
+          "name": "招商银行",
+          "weight": 0.2,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "code": "01818",
+          "name": "招金矿业",
+          "weight": 0.2,
+          "sources": [
+            {
+              "via": "黄金股ETF永赢",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "code": "01138",
+          "name": "中远海能",
+          "weight": 0.2,
+          "sources": [
+            {
+              "via": "华安汇嘉精选混合A",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "code": "002463",
+          "name": "沪电股份",
+          "weight": 0.19,
+          "sources": [
+            {
+              "via": "海富通电子信息传媒产业股票C",
+              "weight": 0.19
+            }
+          ]
+        },
+        {
+          "code": "600111",
+          "name": "北方稀土",
+          "weight": 0.19,
+          "sources": [
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.19
+            }
+          ]
+        },
+        {
+          "code": "300054",
+          "name": "鼎龙股份",
+          "weight": 0.18,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.18
+            }
+          ]
+        },
+        {
+          "code": "06166",
+          "name": "剑桥科技",
+          "weight": 0.18,
+          "sources": [
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.18
+            }
+          ]
+        },
+        {
+          "code": "601872",
+          "name": "招商轮船",
+          "weight": 0.17,
+          "sources": [
+            {
+              "via": "华安汇嘉精选混合A",
+              "weight": 0.17
+            }
+          ]
+        },
+        {
+          "code": "600160",
+          "name": "巨化股份",
+          "weight": 0.17,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.17
+            }
+          ]
+        },
+        {
+          "code": "601225",
+          "name": "陕西煤业",
+          "weight": 0.17,
+          "sources": [
+            {
+              "via": "汇添富外延增长主题股票A",
+              "weight": 0.17
+            }
+          ]
+        },
+        {
+          "code": "601919",
+          "name": "中远海控",
+          "weight": 0.15,
+          "sources": [
+            {
+              "via": "自由现金流ETF华夏",
+              "weight": 0.15
+            }
+          ]
+        },
+        {
+          "code": "603379",
+          "name": "三美股份",
+          "weight": 0.15,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.15
+            }
+          ]
+        },
+        {
+          "code": "300432",
+          "name": "富临精工",
+          "weight": 0.15,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.15
+            }
+          ]
+        },
+        {
+          "code": "603308",
+          "name": "应流股份",
+          "weight": 0.14,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.14
+            }
+          ]
+        },
+        {
+          "code": "002155",
+          "name": "湖南黄金",
+          "weight": 0.14,
+          "sources": [
+            {
+              "via": "黄金股ETF永赢",
+              "weight": 0.14
+            }
+          ]
+        },
+        {
+          "code": "603799",
+          "name": "华友钴业",
+          "weight": 0.14,
+          "sources": [
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.14
+            }
+          ]
+        },
+        {
+          "code": "002460",
+          "name": "赣锋锂业",
+          "weight": 0.14,
+          "sources": [
+            {
+              "via": "有色ETF汇添富",
+              "weight": 0.14
+            }
+          ]
+        },
+        {
+          "code": "00883",
+          "name": "中国海洋石油",
+          "weight": 0.13,
+          "sources": [
+            {
+              "via": "华安汇嘉精选混合A",
+              "weight": 0.13
+            }
+          ]
+        },
+        {
+          "code": "000973",
+          "name": "佛塑科技",
+          "weight": 0.13,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.13
+            }
+          ]
+        },
+        {
+          "code": "300274",
+          "name": "阳光电源",
+          "weight": 0.13,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.13
+            }
+          ]
+        },
+        {
+          "code": "002353",
+          "name": "杰瑞股份",
+          "weight": 0.13,
+          "sources": [
+            {
+              "via": "汇添富碳中和主题混合A",
+              "weight": 0.13
+            }
+          ]
+        },
+        {
+          "code": "601633",
+          "name": "长城汽车",
+          "weight": 0.12,
+          "sources": [
+            {
+              "via": "自由现金流ETF华夏",
+              "weight": 0.12
+            }
+          ]
+        },
+        {
+          "code": "002001",
+          "name": "新和成",
+          "weight": 0.12,
+          "sources": [
+            {
+              "via": "华安汇嘉精选混合A",
+              "weight": 0.12
+            }
+          ]
+        },
+        {
+          "code": "688388",
+          "name": "嘉元科技",
+          "weight": 0.12,
+          "sources": [
+            {
+              "via": "融通产业趋势臻选股票A",
+              "weight": 0.12
+            }
+          ]
+        },
+        {
+          "code": "002371",
+          "name": "北方华创",
+          "weight": 0.12,
+          "sources": [
+            {
+              "via": "汇添富科技创新混合C",
+              "weight": 0.12
+            }
+          ]
+        }
+      ],
+      "sub_fund_details": [
+        {
+          "code": "000925",
+          "name": "汇添富外延增长主题股票A",
+          "weight": 5.0
+        },
+        {
+          "code": "007356",
+          "name": "汇添富科技创新混合C",
+          "weight": 4.83
+        },
+        {
+          "code": "009891",
+          "name": "融通产业趋势臻选股票A",
+          "weight": 4.52
+        },
+        {
+          "code": "017459",
+          "name": "汇添富丰和纯债A",
+          "weight": 3.91
+        },
+        {
+          "code": "013147",
+          "name": "汇添富碳中和主题混合A",
+          "weight": 3.64
+        },
+        {
+          "code": "159652",
+          "name": "有色ETF汇添富",
+          "weight": 3.49
+        },
+        {
+          "code": "159201",
+          "name": "自由现金流ETF华夏",
+          "weight": 3.38
+        },
+        {
+          "code": "517520",
+          "name": "黄金股ETF永赢",
+          "weight": 3.36
+        },
+        {
+          "code": "010385",
+          "name": "华安汇嘉精选混合A",
+          "weight": 3.18
+        },
+        {
+          "code": "006080",
+          "name": "海富通电子信息传媒产业股票C",
+          "weight": 3.07
+        }
+      ]
+    },
+    {
+      "fund_code": "008764",
+      "fund_name": "天弘越南市场股票发起(QDII)C",
+      "generate_time": "2026-07-06 13:49",
+      "conclusion": "【008764】天弘越南市场股票发起(QDII)C · 底层翻译\n\n这基买的主要是美股（和发集团~8.91% + 军队股份制商业银行~7.65% + 移动世界投资公司~7.5%占约24%），\n其他板块一跌它跟着哭。\n\n⚠ 数据截至 2026年1季度股票投资明细，季报口径，覆盖率较低 ⚠⚠",
+      "coverage_rate": 46.9,
+      "style": "均衡配置",
+      "data_date": "2026年1季度股票投资明细",
+      "sankey_nodes": [
+        {
+          "name": "008764",
+          "itemStyle": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "name": "其他市场",
+          "itemStyle": {
+            "color": "#5DADE2"
+          }
+        },
+        {
+          "name": "其他",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "银行",
+          "itemStyle": {
+            "color": "#95A5A6"
+          }
+        }
+      ],
+      "sankey_links": [
+        {
+          "source": "008764",
+          "target": "其他市场",
+          "value": 62.24
+        },
+        {
+          "source": "其他市场",
+          "target": "其他",
+          "value": 33.03
+        },
+        {
+          "source": "其他市场",
+          "target": "银行",
+          "value": 29.21
+        }
+      ],
+      "sector_details": [
+        {
+          "name": "其他",
+          "weight_pct": 33.0,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 3.3
+        },
+        {
+          "name": "银行",
+          "weight_pct": 29.2,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 2.92
+        }
+      ],
+      "top3_sectors": [
+        {
+          "name": "其他",
+          "weight_pct": 33.0,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 3.3
+        },
+        {
+          "name": "银行",
+          "weight_pct": 29.2,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 2.92
+        }
+      ],
+      "concentration_text": "前3板块62.2%，板块轮动时波动偏明显",
+      "data_notice": "持仓数据来源为最近季度报告 · 覆盖率 46.9%\n注：数据源为季报口径，约 53% 仓位未穿透，结论仅供参考",
+      "chart_height": 400
+    },
+    {
+      "fund_code": "021277",
+      "fund_name": "广发全球精选股票(QDII)人民币C",
+      "generate_time": "2026-07-04 14:56",
+      "conclusion": "【021277】广发全球精选股票(QDII)人民币C · 底层翻译\n\n这基买的主要是美股（阿斯麦~5.21% + 智谱~5.1% + 谷歌-C~4.94%占约15%），\n科技板块一跌它跟着哭。\n\n⚠ 数据截至 2026年1季度股票投资明细，季报口径，覆盖率较低 ⚠⚠",
+      "coverage_rate": 57.4,
+      "style": "均衡配置",
+      "data_date": "2026年1季度股票投资明细",
+      "sankey_nodes": [
+        {
+          "name": "021277",
+          "itemStyle": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "name": "美股",
+          "itemStyle": {
+            "color": "#5DADE2"
+          }
+        },
+        {
+          "name": "其他",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "港股",
+          "itemStyle": {
+            "color": "#5DADE2"
+          }
+        }
+      ],
+      "sankey_links": [
+        {
+          "source": "021277",
+          "target": "美股",
+          "value": 36.81
+        },
+        {
+          "source": "美股",
+          "target": "其他",
+          "value": 12.76
+        },
+        {
+          "source": "美股",
+          "target": "科技",
+          "value": 24.05
+        },
+        {
+          "source": "021277",
+          "target": "港股",
+          "value": 5.1
+        },
+        {
+          "source": "港股",
+          "target": "其他",
+          "value": 5.1
+        }
+      ],
+      "sector_details": [
+        {
+          "name": "科技",
+          "weight_pct": 24.1,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 2.4
+        },
+        {
+          "name": "其他",
+          "weight_pct": 17.9,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.79
+        }
+      ],
+      "top3_sectors": [
+        {
+          "name": "科技",
+          "weight_pct": 24.1,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 2.4
+        },
+        {
+          "name": "其他",
+          "weight_pct": 17.9,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.79
+        }
+      ],
+      "concentration_text": "前3板块42.0%，行业分布相对分散",
+      "data_notice": "持仓数据来源为最近季度报告 · 覆盖率 57.4%\n注：数据源为季报口径，约 43% 仓位未穿透，结论仅供参考",
+      "chart_height": 400
+    },
+    {
+      "fund_code": "022243",
+      "fund_name": "中邮军民融合灵活配置混合C",
+      "generate_time": "2026-07-04 14:56",
+      "conclusion": "【022243】中邮军民融合灵活配置混合C · 底层翻译\n\n这基底层 ≈ 直接买（季报口径19.7%覆盖）（航发动力~5.16% + 广联航空~2.76% + 超捷股份~2.37%…），\n其他对它影响最大，属“均衡配置”风格。\n⚠ 数据截至 2026年1季度股票投资明细，季报口径，覆盖率较低 ⚠⚠",
+      "coverage_rate": 19.7,
+      "style": "均衡配置",
+      "data_date": "2026年1季度股票投资明细",
+      "sankey_nodes": [
+        {
+          "name": "022243",
+          "itemStyle": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "name": "航发动力",
+          "itemStyle": {
+            "color": "#E67E22"
+          }
+        },
+        {
+          "name": "广联航空",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "超捷股份",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "北方国际",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "兴图新科",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "ST臻镭",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "光电股份",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "国科天成",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "三角防务",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "洪都航空",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "未穿透21%",
+          "itemStyle": {
+            "color": "#BDC3C7",
+            "opacity": 0.4
+          }
+        },
+        {
+          "name": "军工",
+          "itemStyle": {
+            "color": "#E67E22"
+          }
+        },
+        {
+          "name": "其他",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        }
+      ],
+      "sankey_links": [
+        {
+          "source": "022243",
+          "target": "航发动力",
+          "value": 5.16
+        },
+        {
+          "source": "022243",
+          "target": "广联航空",
+          "value": 2.76
+        },
+        {
+          "source": "022243",
+          "target": "超捷股份",
+          "value": 2.37
+        },
+        {
+          "source": "022243",
+          "target": "北方国际",
+          "value": 2.34
+        },
+        {
+          "source": "022243",
+          "target": "兴图新科",
+          "value": 2.34
+        },
+        {
+          "source": "022243",
+          "target": "ST臻镭",
+          "value": 2.32
+        },
+        {
+          "source": "022243",
+          "target": "光电股份",
+          "value": 2.3
+        },
+        {
+          "source": "022243",
+          "target": "国科天成",
+          "value": 2.26
+        },
+        {
+          "source": "022243",
+          "target": "三角防务",
+          "value": 2.2
+        },
+        {
+          "source": "022243",
+          "target": "洪都航空",
+          "value": 2.12
+        },
+        {
+          "source": "022243",
+          "target": "未穿透21%",
+          "value": 21.01,
+          "lineStyle": {
+            "color": "#BDC3C780",
+            "opacity": 0.3
+          }
+        },
+        {
+          "source": "航发动力",
+          "target": "军工",
+          "value": 5.16
+        },
+        {
+          "source": "广联航空",
+          "target": "其他",
+          "value": 2.76
+        },
+        {
+          "source": "超捷股份",
+          "target": "其他",
+          "value": 2.37
+        },
+        {
+          "source": "北方国际",
+          "target": "其他",
+          "value": 2.34
+        },
+        {
+          "source": "兴图新科",
+          "target": "其他",
+          "value": 2.34
+        },
+        {
+          "source": "ST臻镭",
+          "target": "其他",
+          "value": 2.32
+        },
+        {
+          "source": "光电股份",
+          "target": "其他",
+          "value": 2.3
+        },
+        {
+          "source": "国科天成",
+          "target": "其他",
+          "value": 2.26
+        },
+        {
+          "source": "三角防务",
+          "target": "其他",
+          "value": 2.2
+        },
+        {
+          "source": "洪都航空",
+          "target": "其他",
+          "value": 2.12
+        }
+      ],
+      "sector_details": [
+        {
+          "name": "其他",
+          "weight_pct": 21.0,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 2.1
+        },
+        {
+          "name": "军工",
+          "weight_pct": 5.2,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.52
+        }
+      ],
+      "top3_sectors": [
+        {
+          "name": "其他",
+          "weight_pct": 21.0,
+          "label": "核心引擎",
+          "desc": "涨跌直接决定基金脸色",
+          "impact_10pct": 2.1
+        },
+        {
+          "name": "军工",
+          "weight_pct": 5.2,
+          "label": "敏感",
+          "desc": "板块异动能感觉到",
+          "impact_10pct": 0.52
+        }
+      ],
+      "concentration_text": "前3板块26.2%，行业分布相对分散",
+      "data_notice": "持仓数据来源为最近季度报告 · 覆盖率 19.7%\n注：数据源为季报口径，约 80% 仓位未穿透，结论仅供参考",
+      "chart_height": 464
+    },
+    {
+      "fund_code": "023881",
+      "fund_name": "兴全商业模式混合(LOF)C",
+      "generate_time": "2026-07-06 13:48",
+      "conclusion": "【023881】兴全商业模式混合(LOF)C · 底层翻译\n\n这基底层 ≈ 直接买（季报口径62.8%覆盖）（巨化股份~6.57% + 华海清科~6.15% + 德业股份~4.33%…），\n其他一涨它最赚，科技跟着喝汤，属“均衡配置”风格。\n⚠ 数据截至 2026年1季度股票投资明细，季报口径，覆盖率一般 ⚠",
+      "coverage_rate": 62.8,
+      "style": "均衡配置",
+      "data_date": "2026年1季度股票投资明细",
+      "sankey_nodes": [
+        {
+          "name": "023881",
+          "itemStyle": {
+            "color": "#2C3E50"
+          }
+        },
+        {
+          "name": "巨化股份",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "华海清科",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "德业股份",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "分众传媒",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "北方华创",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "泰格医药",
+          "itemStyle": {
+            "color": "#3498DB"
+          }
+        },
+        {
+          "name": "晶晨股份",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "宁德时代",
+          "itemStyle": {
+            "color": "#2ECC71"
+          }
+        },
+        {
+          "name": "博源化工",
+          "itemStyle": {
+            "color": "#F1C40F"
+          }
+        },
+        {
+          "name": "立讯精密",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "未穿透17%",
+          "itemStyle": {
+            "color": "#BDC3C7",
+            "opacity": 0.4
+          }
+        },
+        {
+          "name": "其他",
+          "itemStyle": {
+            "color": "#BDC3C7"
+          }
+        },
+        {
+          "name": "科技",
+          "itemStyle": {
+            "color": "#9B59B6"
+          }
+        },
+        {
+          "name": "医药",
+          "itemStyle": {
+            "color": "#3498DB"
+          }
+        },
+        {
+          "name": "新能源",
+          "itemStyle": {
+            "color": "#2ECC71"
+          }
+        },
+        {
+          "name": "有色/资源",
+          "itemStyle": {
+            "color": "#F1C40F"
+          }
+        }
+      ],
+      "sankey_links": [
+        {
+          "source": "023881",
+          "target": "巨化股份",
+          "value": 6.57
+        },
+        {
+          "source": "023881",
+          "target": "华海清科",
+          "value": 6.15
+        },
+        {
+          "source": "023881",
+          "target": "德业股份",
+          "value": 4.33
+        },
+        {
+          "source": "023881",
+          "target": "分众传媒",
+          "value": 4.31
+        },
+        {
+          "source": "023881",
+          "target": "北方华创",
+          "value": 4.26
+        },
+        {
+          "source": "023881",
+          "target": "泰格医药",
+          "value": 4.25
+        },
+        {
+          "source": "023881",
+          "target": "晶晨股份",
+          "value": 4.19
+        },
+        {
+          "source": "023881",
+          "target": "宁德时代",
+          "value": 4.11
+        },
+        {
+          "source": "023881",
+          "target": "博源化工",
+          "value": 3.86
+        },
+        {
+          "source": "023881",
+          "target": "立讯精密",
+          "value": 3.75
+        },
+        {
+          "source": "023881",
+          "target": "未穿透17%",
+          "value": 17.05,
+          "lineStyle": {
+            "color": "#BDC3C780",
+            "opacity": 0.3
+          }
+        },
+        {
+          "source": "巨化股份",
+          "target": "其他",
+          "value": 6.57
+        },
+        {
+          "source": "华海清科",
+          "target": "其他",
+          "value": 6.15
+        },
+        {
+          "source": "德业股份",
+          "target": "其他",
+          "value": 4.33
+        },
+        {
+          "source": "分众传媒",
+          "target": "科技",
+          "value": 4.31
+        },
+        {
+          "source": "北方华创",
+          "target": "科技",
+          "value": 4.26
+        },
+        {
+          "source": "晶晨股份",
+          "target": "科技",
+          "value": 4.19
+        },
+        {
+          "source": "立讯精密",
+          "target": "科技",
+          "value": 3.75
+        },
+        {
+          "source": "泰格医药",
+          "target": "医药",
+          "value": 4.25
+        },
+        {
+          "source": "宁德时代",
+          "target": "新能源",
+          "value": 4.11
+        },
+        {
+          "source": "博源化工",
+          "target": "有色/资源",
+          "value": 3.86
+        }
+      ],
+      "sector_details": [
+        {
+          "name": "其他",
+          "weight_pct": 17.1,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.71
+        },
+        {
+          "name": "科技",
+          "weight_pct": 16.5,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.65
+        },
+        {
+          "name": "其他",
+          "weight_pct": 12.2,
+          "label": "不单列",
+          "desc": "归入其他",
+          "impact_10pct": 1.22
+        }
+      ],
+      "top3_sectors": [
+        {
+          "name": "其他",
+          "weight_pct": 17.1,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.71
+        },
+        {
+          "name": "科技",
+          "weight_pct": 16.5,
+          "label": "重要配料",
+          "desc": "能推一把，但不是主角",
+          "impact_10pct": 1.65
+        },
+        {
+          "name": "其他",
+          "weight_pct": 12.2,
+          "label": "不单列",
+          "desc": "归入其他",
+          "impact_10pct": 1.22
+        }
+      ],
+      "concentration_text": "前3板块33.6%，行业分布相对分散",
+      "data_notice": "持仓数据来源为最近季度报告 · 覆盖率 62.8%\n注：数据源为季报口径，约 37% 仓位未穿透，结论仅供参考",
+      "chart_height": 548
+    }
+  ]
+}

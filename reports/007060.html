@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汇添富养老2050混合(FOF)A · 底层穿透</title>
+<script src="../vendor/echarts.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: #0B0D11;
+    color: #E0E4EA;
+    padding: 24px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* 标题区域 */
+  .header { margin-bottom: 20px; }
+  .header h1 {
+    font-size: 22px; font-weight: 600;
+    color: #F0F4F8;
+    margin-bottom: 4px;
+  }
+  .header .code { color: #7B8BA3; font-size: 14px; }
+
+  /* 结论卡片 */
+  .conclusion-card {
+    background: linear-gradient(135deg, rgba(41, 128, 185, 0.12), rgba(52, 152, 219, 0.06));
+    border: 1px solid rgba(52, 152, 219, 0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #C8D0DC;
+  }
+  .conclusion-card strong { color: #5DADE2; }
+  .conclusion-card .warn { color: #E74C3C; font-size: 13px; margin-top: 4px; }
+
+  /* 图表容器 */
+  .chart-wrapper {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .chart-wrapper #sankeyChart {
+    width: 100%;
+    height: 548px;
+  }
+
+  /* 敏感板块详情 - 可折叠面板 */
+  .details-section { margin-bottom: 20px; }
+  .details-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    color: #C8D0DC;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .details-toggle:hover { background: rgba(255,255,255,0.08); }
+  .details-toggle .arrow {
+    transition: transform 0.3s;
+    color: #7B8BA3;
+    font-size: 12px;
+  }
+  .details-toggle.active .arrow { transform: rotate(180deg); }
+  .details-content {
+    display: none;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+  }
+  .details-content.open { display: block; }
+
+  /* 敏感板块表格 */
+  .sector-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+  }
+  .sector-table th, .sector-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .sector-table th {
+    color: #7B8BA3;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  .sector-table td { font-size: 14px; }
+  .sector-table .label-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .label-core { background: rgba(231,76,60,0.2); color: #E74C3C; }
+  .label-important { background: rgba(241,196,15,0.2); color: #F1C40F; }
+  .label-sensitive { background: rgba(46,204,113,0.2); color: #2ECC71; }
+
+  .concentration, .data-notice {
+    font-size: 13px;
+    color: #7B8BA3;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+  }
+  .data-notice { border-left: 3px solid #E74C3C; }
+
+  /* 底部 */
+  .footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+    color: #5A6A7A;
+    text-align: center;
+  }
+
+  /* 加载状态 */
+  .loading {
+    display: flex; align-items: center; justify-content: center;
+    height: 200px; color: #5A6A7A; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- 标题 -->
+  <div class="header">
+    <h1>汇添富养老2050混合(FOF)A · 底层穿透</h1>
+    <div class="code">代码: 007060 · 穿透查询</div>
+  </div>
+
+  <!-- 一句话结论 -->
+  <div class="conclusion-card">
+    【007060】汇添富养老2050混合(FOF)A · 底层翻译<br><br>这基打包10只子基金（Top3：汇添富外延增长主题股票A~5.0% + 汇添富科技创新混合C~4.83% + 融通产业趋势臻选股票A~4.52%…），穿透到底层个股后，行业分布较分散，没有明显板块集中度。<br>子基金持仓披露19%，通过10只子基金的前十大持仓，实际穿透到个股权重18.7%（含连乘调整）。<br>底层风格偏向“均衡配置”。<br>⚠ 数据来源为最近期报，结论仅供参考。
+  </div>
+
+  <!-- 桑基图 -->
+  <div class="chart-wrapper">
+    <div id="sankeyChart" class="loading">加载中...</div>
+  </div>
+
+  <!-- 敏感板块详情 -->
+  <div class="details-section">
+    <div class="details-toggle" onclick="toggleDetails(this, 'detailsContent')">
+      <span>敏感板块详情</span>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="details-content" id="detailsContent">
+      <table class="sector-table">
+        <thead>
+          <tr>
+            <th>板块</th>
+            <th>占净值</th>
+            <th>板块涨10% 约等于</th>
+            <th>等级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>其他</td><td>13.5%</td><td>≈ +1.35%</td><td><span class='label-tag '>不单列</span></td></tr>
+<tr><td>有色/资源</td><td>5.2%</td><td>≈ +0.52%</td><td><span class='label-tag label-sensitive'>敏感</span></td></tr>
+
+        </tbody>
+      </table>
+
+      <div class="concentration">前3板块5.2%，行业分布相对分散</div>
+      <div class="data-notice">FOF子基金数据来源为最新季度报告 · 子基金披露权重 38.4%<br>递归穿透后个股权重覆盖 18.7%<br>注：子基金仅披露前十大持仓，个股穿透结果仅供参考</div>
+    </div>
+  </div>
+
+  <!-- FOF 子基金+个股穿透详情（仅FOF展示） -->
+  <div class="details-section" id="fofDetailsSection" style="display:none;">
+    <div class="details-toggle" onclick="toggleDetails(this, 'fofStockContent')">
+      <span>子基金持仓穿透（50只个股）</span>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="details-content" id="fofStockContent">
+      <table class="sector-table" id="fofStockTable">
+        <thead>
+          <tr>
+            <th>个股</th>
+            <th>穿透权重</th>
+            <th>来源子基金</th>
+          </tr>
+        </thead>
+        <tbody id="fofStockBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    数据来源：基金季报 · 生成时间：2026-07-04 16:31
+  </div>
+</div>
+
+<script>
+// ECharts 桑基图
+var chartDom = document.getElementById('sankeyChart');
+var myChart = echarts.init(chartDom, 'dark');
+
+var option = {
+  tooltip: {
+    trigger: 'item',
+    triggerOn: 'mousemove',
+    formatter: function(params) {
+      if (params.dataType === 'edge') {
+        return params.data.source + ' → ' + params.data.target + '<br/>权重: ' + params.data.value + '%';
+      }
+      return params.name;
+    }
+  },
+  series: [{
+    type: 'sankey',
+    layout: 'none',
+    layoutIterations: 0,
+    nodeAlign: 'left',
+    emphasis: {
+      focus: 'adjacency'
+    },
+    nodeWidth: 20,
+    nodeGap: 12,
+    data: [{"name": "007060", "itemStyle": {"color": "#2C3E50"}}, {"name": "000925", "itemStyle": {"color": "#3498DB"}}, {"name": "007356", "itemStyle": {"color": "#E74C3C"}}, {"name": "009891", "itemStyle": {"color": "#2ECC71"}}, {"name": "017459", "itemStyle": {"color": "#F39C12"}}, {"name": "013147", "itemStyle": {"color": "#9B59B6"}}, {"name": "159652", "itemStyle": {"color": "#1ABC9C"}}, {"name": "159201", "itemStyle": {"color": "#E67E22"}}, {"name": "517520", "itemStyle": {"color": "#2980B9"}}, {"name": "010385", "itemStyle": {"color": "#C0392B"}}, {"name": "006080", "itemStyle": {"color": "#27AE60"}}, {"name": "有色/资源", "itemStyle": {"color": "#F1C40F"}}, {"name": "其他", "itemStyle": {"color": "#BDC3C7"}}, {"name": "新能源", "itemStyle": {"color": "#2ECC71"}}, {"name": "白酒/消费", "itemStyle": {"color": "#E74C3C"}}, {"name": "科技", "itemStyle": {"color": "#9B59B6"}}, {"name": "未穿透62%", "itemStyle": {"color": "#BDC3C7", "opacity": 0.4}}],
+    links: [{"source": "007060", "target": "000925", "value": 5.0}, {"source": "007060", "target": "007356", "value": 4.83}, {"source": "007060", "target": "009891", "value": 4.52}, {"source": "007060", "target": "017459", "value": 3.91}, {"source": "007060", "target": "013147", "value": 3.64}, {"source": "007060", "target": "159652", "value": 3.49}, {"source": "007060", "target": "159201", "value": 3.38}, {"source": "007060", "target": "517520", "value": 3.36}, {"source": "007060", "target": "010385", "value": 3.18}, {"source": "007060", "target": "006080", "value": 3.07}, {"source": "000925", "target": "有色/资源", "value": 0.66}, {"source": "000925", "target": "其他", "value": 0.52}, {"source": "000925", "target": "新能源", "value": 0.46}, {"source": "159652", "target": "有色/资源", "value": 1.3}, {"source": "159652", "target": "其他", "value": 0.47}, {"source": "517520", "target": "有色/资源", "value": 2.52}, {"source": "013147", "target": "其他", "value": 1.06}, {"source": "013147", "target": "新能源", "value": 0.78}, {"source": "159201", "target": "其他", "value": 1.13}, {"source": "159201", "target": "白酒/消费", "value": 0.81}, {"source": "159201", "target": "有色/资源", "value": 0.33}, {"source": "007356", "target": "科技", "value": 1.19}, {"source": "007356", "target": "其他", "value": 0.52}, {"source": "009891", "target": "其他", "value": 1.73}, {"source": "009891", "target": "科技", "value": 1.57}, {"source": "006080", "target": "其他", "value": 0.73}, {"source": "006080", "target": "科技", "value": 0.67}, {"source": "010385", "target": "其他", "value": 0.97}, {"source": "010385", "target": "有色/资源", "value": 0.37}, {"source": "007060", "target": "未穿透62%", "value": 61.6, "lineStyle": {"color": "#BDC3C780", "opacity": 0.3}}],
+    lineStyle: {
+      color: 'gradient',
+      curveness: 0.5
+    },
+    label: {
+      color: '#C8D0DC',
+      fontFamily: '-apple-system, "PingFang SC", sans-serif',
+      fontSize: 12
+    }
+  }]
+};
+
+myChart.setOption(option);
+window.addEventListener('resize', function() { myChart.resize(); });
+
+function toggleDetails(el, contentId) {
+  el.classList.toggle('active');
+  var content = document.getElementById(contentId || 'detailsContent');
+  if (content) content.classList.toggle('open');
+}
+
+// FOF 个股穿透详情（如果有数据）
+var STOCK_DETAILS = [{"code": "601899", "name": "紫金矿业", "weight": 1.32, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.49}, {"via": "有色ETF汇添富", "weight": 0.49}, {"via": "黄金股ETF永赢", "weight": 0.33}]}, {"code": "300502", "name": "新易盛", "weight": 0.93, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.22}, {"via": "融通产业趋势臻选股票A", "weight": 0.42}, {"via": "海富通电子信息传媒产业股票C", "weight": 0.29}]}, {"code": "300308", "name": "中际旭创", "weight": 0.91, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.18}, {"via": "融通产业趋势臻选股票A", "weight": 0.45}, {"via": "海富通电子信息传媒产业股票C", "weight": 0.29}]}, {"code": "300750", "name": "宁德时代", "weight": 0.83, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.46}, {"via": "汇添富碳中和主题混合A", "weight": 0.36}]}, {"code": "002384", "name": "东山精密", "weight": 0.56, "sources": [{"via": "融通产业趋势臻选股票A", "weight": 0.45}, {"via": "海富通电子信息传媒产业股票C", "weight": 0.11}]}, {"code": "688498", "name": "源杰科技", "weight": 0.56, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.17}, {"via": "融通产业趋势臻选股票A", "weight": 0.29}, {"via": "海富通电子信息传媒产业股票C", "weight": 0.1}]}, {"code": "000651", "name": "格力电器", "weight": 0.48, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.15}, {"via": "自由现金流ETF华夏", "weight": 0.32}]}, {"code": "600489", "name": "中金黄金", "weight": 0.44, "sources": [{"via": "有色ETF汇添富", "weight": 0.12}, {"via": "黄金股ETF永赢", "weight": 0.32}]}, {"code": "600938", "name": "中国海油", "weight": 0.43, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.1}, {"via": "自由现金流ETF华夏", "weight": 0.33}]}, {"code": "06869", "name": "长飞光纤光缆", "weight": 0.42, "sources": [{"via": "融通产业趋势臻选股票A", "weight": 0.42}]}, {"code": "600547", "name": "山东黄金", "weight": 0.41, "sources": [{"via": "有色ETF汇添富", "weight": 0.11}, {"via": "黄金股ETF永赢", "weight": 0.3}]}, {"code": "600988", "name": "赤峰黄金", "weight": 0.4, "sources": [{"via": "有色ETF汇添富", "weight": 0.11}, {"via": "黄金股ETF永赢", "weight": 0.29}]}, {"code": "002028", "name": "思源电气", "weight": 0.37, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.37}]}, {"code": "600875", "name": "东方电气", "weight": 0.34, "sources": [{"via": "融通产业趋势臻选股票A", "weight": 0.21}, {"via": "汇添富碳中和主题混合A", "weight": 0.13}]}, {"code": "603993", "name": "洛阳钼业", "weight": 0.34, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.11}, {"via": "有色ETF汇添富", "weight": 0.23}]}, {"code": "600104", "name": "上汽集团", "weight": 0.33, "sources": [{"via": "自由现金流ETF华夏", "weight": 0.33}]}, {"code": "00700", "name": "腾讯控股", "weight": 0.32, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.1}, {"via": "融通产业趋势臻选股票A", "weight": 0.22}]}, {"code": "688777", "name": "中控技术", "weight": 0.29, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.29}]}, {"code": "01816", "name": "中广核电力", "weight": 0.28, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.28}]}, {"code": "601600", "name": "中国铝业", "weight": 0.24, "sources": [{"via": "有色ETF汇添富", "weight": 0.14}, {"via": "自由现金流ETF华夏", "weight": 0.1}]}, {"code": "000338", "name": "潍柴动力", "weight": 0.24, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.14}, {"via": "自由现金流ETF华夏", "weight": 0.1}]}, {"code": "002008", "name": "大族激光", "weight": 0.24, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.24}]}, {"code": "600105", "name": "永鼎股份", "weight": 0.23, "sources": [{"via": "融通产业趋势臻选股票A", "weight": 0.23}]}, {"code": "002080", "name": "中材科技", "weight": 0.23, "sources": [{"via": "融通产业趋势臻选股票A", "weight": 0.23}]}, {"code": "000975", "name": "山金国际", "weight": 0.2, "sources": [{"via": "黄金股ETF永赢", "weight": 0.2}]}, {"code": "600036", "name": "招商银行", "weight": 0.2, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.2}]}, {"code": "01818", "name": "招金矿业", "weight": 0.2, "sources": [{"via": "黄金股ETF永赢", "weight": 0.2}]}, {"code": "01138", "name": "中远海能", "weight": 0.2, "sources": [{"via": "华安汇嘉精选混合A", "weight": 0.2}]}, {"code": "002463", "name": "沪电股份", "weight": 0.19, "sources": [{"via": "海富通电子信息传媒产业股票C", "weight": 0.19}]}, {"code": "600111", "name": "北方稀土", "weight": 0.19, "sources": [{"via": "有色ETF汇添富", "weight": 0.19}]}, {"code": "300054", "name": "鼎龙股份", "weight": 0.18, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.18}]}, {"code": "06166", "name": "剑桥科技", "weight": 0.18, "sources": [{"via": "融通产业趋势臻选股票A", "weight": 0.18}]}, {"code": "601872", "name": "招商轮船", "weight": 0.17, "sources": [{"via": "华安汇嘉精选混合A", "weight": 0.17}]}, {"code": "600160", "name": "巨化股份", "weight": 0.17, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.17}]}, {"code": "601225", "name": "陕西煤业", "weight": 0.17, "sources": [{"via": "汇添富外延增长主题股票A", "weight": 0.17}]}, {"code": "601919", "name": "中远海控", "weight": 0.15, "sources": [{"via": "自由现金流ETF华夏", "weight": 0.15}]}, {"code": "603379", "name": "三美股份", "weight": 0.15, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.15}]}, {"code": "300432", "name": "富临精工", "weight": 0.15, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.15}]}, {"code": "603308", "name": "应流股份", "weight": 0.14, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.14}]}, {"code": "002155", "name": "湖南黄金", "weight": 0.14, "sources": [{"via": "黄金股ETF永赢", "weight": 0.14}]}, {"code": "603799", "name": "华友钴业", "weight": 0.14, "sources": [{"via": "有色ETF汇添富", "weight": 0.14}]}, {"code": "002460", "name": "赣锋锂业", "weight": 0.14, "sources": [{"via": "有色ETF汇添富", "weight": 0.14}]}, {"code": "00883", "name": "中国海洋石油", "weight": 0.13, "sources": [{"via": "华安汇嘉精选混合A", "weight": 0.13}]}, {"code": "000973", "name": "佛塑科技", "weight": 0.13, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.13}]}, {"code": "300274", "name": "阳光电源", "weight": 0.13, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.13}]}, {"code": "002353", "name": "杰瑞股份", "weight": 0.13, "sources": [{"via": "汇添富碳中和主题混合A", "weight": 0.13}]}, {"code": "601633", "name": "长城汽车", "weight": 0.12, "sources": [{"via": "自由现金流ETF华夏", "weight": 0.12}]}, {"code": "002001", "name": "新和成", "weight": 0.12, "sources": [{"via": "华安汇嘉精选混合A", "weight": 0.12}]}, {"code": "688388", "name": "嘉元科技", "weight": 0.12, "sources": [{"via": "融通产业趋势臻选股票A", "weight": 0.12}]}, {"code": "002371", "name": "北方华创", "weight": 0.12, "sources": [{"via": "汇添富科技创新混合C", "weight": 0.12}]}];
+if (STOCK_DETAILS && STOCK_DETAILS.length > 0) {
+  document.getElementById('fofDetailsSection').style.display = 'block';
+  var tbody = document.getElementById('fofStockBody');
+  var html = '';
+  for (var i = 0; i < STOCK_DETAILS.length; i++) {
+    var s = STOCK_DETAILS[i];
+    var sources = '';
+    if (s.sources) {
+      sources = s.sources.map(function(sr) { return sr.via + '~' + sr.weight + '%'; }).join(', ');
+    }
+    html += '<tr><td>' + (s.name || s.code) + '</td><td>' + s.weight + '%</td><td style="font-size:12px;color:#7B8BA3;">' + sources + '</td></tr>';
+  }
+  tbody.innerHTML = html;
+}
+</script>
+</body>
+</html>
